@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ER Diagram - LAB 3 SQL Database (6760506031)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Sarabun', 'Tahoma', sans-serif;
+    background: #f4f7fb;
+    color: #1e293b;
+    padding: 24px;
+    width: 1440px;
+  }
+  .canvas {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.2px; }
+  .header .sub { font-size: 13px; color: #bfdbfe; margin-top: 4px; }
+  .badge-group { display: flex; gap: 10px; align-items: center; }
+  .badge {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .diagram-wrap {
+    padding: 18px 20px 10px 20px;
+    background: radial-gradient(#e2e8f0 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .nf-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 16px 24px 20px 24px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+  }
+  .nf-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .nf-card.nf2 { border-left-color: #0d9488; }
+  .nf-card.nf3 { border-left-color: #7c3aed; }
+  .nf-card h3 { font-size: 13.5px; color: #0f172a; margin-bottom: 5px; }
+  .nf-card p { font-size: 12px; color: #475569; line-height: 1.5; }
+  .legend {
+    display: flex;
+    gap: 18px;
+    padding: 10px 24px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #334155;
+    align-items: center;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .pk { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .fk { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+  .uk { background: #ede9fe; color: #5b21b6; border: 1px solid #8b5cf6; }
+  .ix { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="header">
+    <div>
+      <h1>Entity-Relationship (ER) Diagram — ระบบนักศึกษา รายวิชา และการลงทะเบียน (3NF)</h1>
+      <div class="sub">ฐานข้อมูล: lab03_university (PostgreSQL 18.7 บน Dokploy External Port 27311) | 5 Tables Normalized to 3NF</div>
+    </div>
+    <div class="badge-group">
+      <div class="badge">นายอนันต์ มะดาแฮ</div>
+      <div class="badge">รหัส 6760506031</div>
+      <div class="badge">05-104-223 / LAB 3</div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 1360 640" width="100%" height="640" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/>
+        </filter>
+      </defs>
+
+      <!-- ==================== RELATIONSHIP LINES (Crow's Foot) ==================== -->
+      <!-- 1. departments (1) -> students (N) -->
+      <path d="M 330 120 L 420 120 L 420 130 L 470 130" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+      <!-- One side bar -->
+      <line x1="342" y1="110" x2="342" y2="130" stroke="#1d4ed8" stroke-width="2.4"/>
+      <line x1="348" y1="110" x2="348" y2="130" stroke="#1d4ed8" stroke-width="2.4"/>
+      <!-- Many crow's foot -->
+      <line x1="455" y1="130" x2="470" y2="120" stroke="#1d4ed8" stroke-width="2.4"/>
+      <line x1="455" y1="130" x2="470" y2="140" stroke="#1d4ed8" stroke-width="2.4"/>
+      <circle cx="450" cy="130" r="4.5" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+      <rect x="355" y="88" width="108" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="409" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">1 : N (RESTRICT)</text>
+
+      <!-- 2. departments (1) -> courses (N) -->
+      <path d="M 180 235 L 180 355" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+      <line x1="170" y1="248" x2="190" y2="248" stroke="#0f766e" stroke-width="2.4"/>
+      <line x1="170" y1="254" x2="190" y2="254" stroke="#0f766e" stroke-width="2.4"/>
+      <line x1="180" y1="340" x2="170" y2="355" stroke="#0f766e" stroke-width="2.4"/>
+      <line x1="180" y1="340" x2="190" y2="355" stroke="#0f766e" stroke-width="2.4"/>
+      <circle cx="180" cy="335" r="4.5" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+      <rect x="192" y="282" width="110" height="24" rx="5" fill="#f0fdfa" stroke="#5eead4"/>
+      <text x="247" y="298" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">1 : N (RESTRICT)</text>
+
+      <!-- 3. students (1) -> enrollments (N) -->
+      <path d="M 850 175 L 945 175 L 945 175 L 985 175" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+      <line x1="862" y1="165" x2="862" y2="185" stroke="#7c3aed" stroke-width="2.4"/>
+      <line x1="868" y1="165" x2="868" y2="185" stroke="#7c3aed" stroke-width="2.4"/>
+      <line x1="970" y1="175" x2="985" y2="165" stroke="#7c3aed" stroke-width="2.4"/>
+      <line x1="970" y1="175" x2="985" y2="185" stroke="#7c3aed" stroke-width="2.4"/>
+      <circle cx="965" cy="175" r="4.5" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+      <rect x="862" y="140" width="110" height="24" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/>
+      <text x="917" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9">1 : N (CASCADE)</text>
+
+      <!-- 4. courses (1) -> enrollments (N) -->
+      <path d="M 330 460 L 405 460 L 405 330 L 920 330 L 920 245 L 985 245" fill="none" stroke="#b45309" stroke-width="2.4"/>
+      <line x1="342" y1="450" x2="342" y2="470" stroke="#b45309" stroke-width="2.4"/>
+      <line x1="348" y1="450" x2="348" y2="470" stroke="#b45309" stroke-width="2.4"/>
+      <line x1="970" y1="245" x2="985" y2="235" stroke="#b45309" stroke-width="2.4"/>
+      <line x1="970" y1="245" x2="985" y2="255" stroke="#b45309" stroke-width="2.4"/>
+      <circle cx="965" cy="245" r="4.5" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+      <rect x="780" y="317" width="114" height="24" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="837" y="333" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">1 : N (RESTRICT)</text>
+
+      <!-- 5. students (1) -> study_logs (N) -->
+      <path d="M 660 302 L 660 385" fill="none" stroke="#15803d" stroke-width="2.4" stroke-dasharray="6,3"/>
+      <line x1="650" y1="315" x2="670" y2="315" stroke="#15803d" stroke-width="2.4"/>
+      <line x1="650" y1="321" x2="670" y2="321" stroke="#15803d" stroke-width="2.4"/>
+      <line x1="660" y1="370" x2="650" y2="385" stroke="#15803d" stroke-width="2.4"/>
+      <line x1="660" y1="370" x2="670" y2="385" stroke="#15803d" stroke-width="2.4"/>
+      <circle cx="660" cy="365" r="4.5" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+      <rect x="673" y="336" width="155" height="24" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+      <text x="750" y="352" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">1 : N (CASCADE, 1,000 rows)</text>
+
+      <!-- ==================== TABLE 1: departments ==================== -->
+      <g filter="url(#shadow)" transform="translate(30, 35)">
+        <rect width="300" height="200" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+        <path d="M0 10 Q0 0 10 0 L290 0 Q300 0 300 10 L300 38 L0 38 Z" fill="#1d4ed8"/>
+        <text x="14" y="24" font-size="14" font-weight="700" fill="#ffffff">departments (สาขาวิชา)</text>
+        <text x="286" y="23" text-anchor="end" font-size="11" fill="#dbeafe">10 rows</text>
+
+        <text x="14" y="62" font-size="12" font-weight="700" fill="#92400e">PK</text>
+        <text x="46" y="62" font-size="12.5" font-weight="700" fill="#0f172a">dept_id</text>
+        <text x="286" y="62" text-anchor="end" font-size="11.5" fill="#64748b">SERIAL</text>
+        <line x1="10" y1="72" x2="290" y2="72" stroke="#e2e8f0"/>
+
+        <text x="14" y="94" font-size="11" font-weight="700" fill="#5b21b6">UK</text>
+        <text x="46" y="94" font-size="12" fill="#1e293b">dept_code</text>
+        <text x="286" y="94" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(10) NN</text>
+
+        <text x="46" y="122" font-size="12" fill="#1e293b">dept_name</text>
+        <text x="286" y="122" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(120) NN</text>
+
+        <text x="46" y="150" font-size="12" fill="#1e293b">faculty_name</text>
+        <text x="286" y="150" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(120) NN</text>
+
+        <text x="46" y="178" font-size="12" fill="#1e293b">created_at</text>
+        <text x="286" y="178" text-anchor="end" font-size="11" fill="#64748b">TIMESTAMP NN</text>
+      </g>
+
+      <!-- ==================== TABLE 2: students ==================== -->
+      <g filter="url(#shadow)" transform="translate(470, 22)">
+        <rect width="380" height="280" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+        <path d="M0 10 Q0 0 10 0 L370 0 Q380 0 380 10 L380 38 L0 38 Z" fill="#2563eb"/>
+        <text x="14" y="24" font-size="14" font-weight="700" fill="#ffffff">students (นักศึกษา)</text>
+        <text x="366" y="23" text-anchor="end" font-size="11" fill="#dbeafe">12 rows</text>
+
+        <text x="14" y="62" font-size="12" font-weight="700" fill="#92400e">PK</text>
+        <text x="46" y="62" font-size="12.5" font-weight="700" fill="#0f172a">student_id</text>
+        <text x="366" y="62" text-anchor="end" font-size="11.5" fill="#64748b">SERIAL</text>
+        <line x1="10" y1="72" x2="370" y2="72" stroke="#e2e8f0"/>
+
+        <text x="14" y="94" font-size="11" font-weight="700" fill="#5b21b6">UK</text>
+        <text x="46" y="94" font-size="12" fill="#1e293b">student_code</text>
+        <text x="366" y="94" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(10) NN CHK(10 digits)</text>
+
+        <text x="46" y="120" font-size="12" fill="#1e293b">full_name</text>
+        <text x="366" y="120" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(120) NN</text>
+
+        <text x="14" y="146" font-size="11" font-weight="700" fill="#5b21b6">UK</text>
+        <text x="46" y="146" font-size="12" fill="#1e293b">email</text>
+        <text x="366" y="146" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(120) NN CHK(%@%.%)</text>
+
+        <text x="14" y="172" font-size="11" font-weight="700" fill="#1e40af">FK</text>
+        <text x="46" y="172" font-size="12" font-weight="600" fill="#1e40af">dept_id</text>
+        <text x="366" y="172" text-anchor="end" font-size="11" fill="#1e40af">INT NN → departments(dept_id)</text>
+
+        <text x="46" y="198" font-size="12" fill="#1e293b">gpa</text>
+        <text x="366" y="198" text-anchor="end" font-size="11" fill="#64748b">NUMERIC(3,2) CHK(0.00..4.00)</text>
+
+        <text x="46" y="224" font-size="12" fill="#1e293b">enroll_year</text>
+        <text x="366" y="224" text-anchor="end" font-size="11" fill="#64748b">INT NN CHK(2560..2580)</text>
+
+        <text x="46" y="250" font-size="12" fill="#1e293b">status</text>
+        <text x="366" y="250" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(20) CHK(ACTIVE..)</text>
+
+        <text x="46" y="272" font-size="12" fill="#1e293b">created_at</text>
+        <text x="366" y="272" text-anchor="end" font-size="11" fill="#64748b">TIMESTAMP NN</text>
+      </g>
+
+      <!-- ==================== TABLE 3: courses ==================== -->
+      <g filter="url(#shadow)" transform="translate(30, 355)">
+        <rect width="300" height="232" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+        <path d="M0 10 Q0 0 10 0 L290 0 Q300 0 300 10 L300 38 L0 38 Z" fill="#0f766e"/>
+        <text x="14" y="24" font-size="14" font-weight="700" fill="#ffffff">courses (รายวิชา)</text>
+        <text x="286" y="23" text-anchor="end" font-size="11" fill="#ccfbf1">10 rows</text>
+
+        <text x="14" y="62" font-size="12" font-weight="700" fill="#92400e">PK</text>
+        <text x="46" y="62" font-size="12.5" font-weight="700" fill="#0f172a">course_id</text>
+        <text x="286" y="62" text-anchor="end" font-size="11.5" fill="#64748b">SERIAL</text>
+        <line x1="10" y1="72" x2="290" y2="72" stroke="#e2e8f0"/>
+
+        <text x="14" y="94" font-size="11" font-weight="700" fill="#5b21b6">UK</text>
+        <text x="46" y="94" font-size="12" fill="#1e293b">course_code</text>
+        <text x="286" y="94" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(15) NN</text>
+
+        <text x="46" y="120" font-size="12" fill="#1e293b">course_name</text>
+        <text x="286" y="120" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(150) NN</text>
+
+        <text x="46" y="146" font-size="12" fill="#1e293b">credits</text>
+        <text x="286" y="146" text-anchor="end" font-size="11" fill="#64748b">INT NN CHK(1..6)</text>
+
+        <text x="14" y="172" font-size="11" font-weight="700" fill="#1e40af">FK</text>
+        <text x="46" y="172" font-size="12" font-weight="600" fill="#0f766e">dept_id</text>
+        <text x="286" y="172" text-anchor="end" font-size="11" fill="#0f766e">INT NN → departments</text>
+
+        <text x="46" y="198" font-size="12" fill="#1e293b">max_seats</text>
+        <text x="286" y="198" text-anchor="end" font-size="11" fill="#64748b">INT NN CHK(1..200)</text>
+
+        <text x="46" y="222" font-size="12" fill="#1e293b">created_at</text>
+        <text x="286" y="222" text-anchor="end" font-size="11" fill="#64748b">TIMESTAMP NN</text>
+      </g>
+
+      <!-- ==================== TABLE 4: enrollments ==================== -->
+      <g filter="url(#shadow)" transform="translate(985, 58)">
+        <rect width="345" height="252" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+        <path d="M0 10 Q0 0 10 0 L335 0 Q345 0 345 10 L345 38 L0 38 Z" fill="#7c3aed"/>
+        <text x="14" y="24" font-size="14" font-weight="700" fill="#ffffff">enrollments (การลงทะเบียน)</text>
+        <text x="331" y="23" text-anchor="end" font-size="11" fill="#ede9fe">20 rows</text>
+
+        <text x="14" y="62" font-size="12" font-weight="700" fill="#92400e">PK</text>
+        <text x="46" y="62" font-size="12.5" font-weight="700" fill="#0f172a">enrollment_id</text>
+        <text x="331" y="62" text-anchor="end" font-size="11.5" fill="#64748b">SERIAL</text>
+        <line x1="10" y1="72" x2="335" y2="72" stroke="#e2e8f0"/>
+
+        <text x="14" y="94" font-size="11" font-weight="700" fill="#1e40af">FK</text>
+        <text x="46" y="94" font-size="12" font-weight="600" fill="#6d28d9">student_id</text>
+        <text x="331" y="94" text-anchor="end" font-size="11" fill="#6d28d9">INT NN → students (CASCADE)</text>
+
+        <text x="14" y="120" font-size="11" font-weight="700" fill="#1e40af">FK</text>
+        <text x="46" y="120" font-size="12" font-weight="600" fill="#b45309">course_id</text>
+        <text x="331" y="120" text-anchor="end" font-size="11" fill="#b45309">INT NN → courses (RESTRICT)</text>
+
+        <text x="14" y="146" font-size="11" font-weight="700" fill="#5b21b6">UK</text>
+        <text x="46" y="146" font-size="12" fill="#1e293b">semester</text>
+        <text x="331" y="146" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(10) NN CHK([1-3]/25XX)</text>
+
+        <text x="46" y="172" font-size="12" fill="#1e293b">score</text>
+        <text x="331" y="172" text-anchor="end" font-size="11" fill="#64748b">NUMERIC(5,2) CHK(0..100)</text>
+
+        <text x="46" y="198" font-size="12" fill="#1e293b">grade</text>
+        <text x="331" y="198" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(2) CHK(A..F, W)</text>
+
+        <text x="46" y="224" font-size="12" fill="#1e293b">enrolled_at</text>
+        <text x="331" y="224" text-anchor="end" font-size="11" fill="#64748b">TIMESTAMP NN</text>
+
+        <rect x="12" y="232" width="321" height="15" rx="3" fill="#f5f3ff"/>
+        <text x="172" y="243" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">UNIQUE (student_id, course_id, semester)</text>
+      </g>
+
+      <!-- ==================== TABLE 5: study_logs (1,000 rows + Index) ==================== -->
+      <g filter="url(#shadow)" transform="translate(470, 385)">
+        <rect width="470" height="225" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+        <path d="M0 10 Q0 0 10 0 L460 0 Q470 0 470 10 L470 38 L0 38 Z" fill="#15803d"/>
+        <text x="14" y="24" font-size="14" font-weight="700" fill="#ffffff">study_logs (ตารางทดสอบ Index / EXPLAIN)</text>
+        <text x="456" y="23" text-anchor="end" font-size="11" fill="#dcfce7">1,000 rows (generate_series)</text>
+
+        <text x="14" y="62" font-size="12" font-weight="700" fill="#92400e">PK</text>
+        <text x="46" y="62" font-size="12.5" font-weight="700" fill="#0f172a">log_id</text>
+        <text x="456" y="62" text-anchor="end" font-size="11.5" fill="#64748b">SERIAL</text>
+        <line x1="10" y1="72" x2="460" y2="72" stroke="#e2e8f0"/>
+
+        <text x="14" y="94" font-size="11" font-weight="700" fill="#1e40af">FK</text>
+        <text x="46" y="94" font-size="12" font-weight="600" fill="#15803d">student_id</text>
+        <text x="456" y="94" text-anchor="end" font-size="11" fill="#15803d">INT NN → students(student_id) CASCADE</text>
+
+        <text x="14" y="120" font-size="11" font-weight="700" fill="#166534">IX</text>
+        <text x="46" y="120" font-size="12" font-weight="700" fill="#166534">ref_code</text>
+        <text x="456" y="120" text-anchor="end" font-size="11" fill="#166534">VARCHAR(30) NN [B-Tree: idx_study_logs_ref_code]</text>
+
+        <text x="46" y="146" font-size="12" fill="#1e293b">action_type</text>
+        <text x="456" y="146" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(30) NN CHK(LOGIN, SUBMIT_LAB..)</text>
+
+        <text x="46" y="172" font-size="12" fill="#1e293b">ip_address</text>
+        <text x="456" y="172" text-anchor="end" font-size="11" fill="#64748b">VARCHAR(45) NN</text>
+
+        <text x="46" y="196" font-size="12" fill="#1e293b">detail_note</text>
+        <text x="456" y="196" text-anchor="end" font-size="11" fill="#64748b">TEXT NN</text>
+
+        <text x="46" y="216" font-size="12" fill="#1e293b">logged_at</text>
+        <text x="456" y="216" text-anchor="end" font-size="11" fill="#64748b">TIMESTAMP NN</text>
+      </g>
+
+      <!-- VIEW Note Box -->
+      <g filter="url(#shadow)" transform="translate(985, 385)">
+        <rect width="345" height="128" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3"/>
+        <path d="M0 10 Q0 0 10 0 L335 0 Q345 0 345 10 L345 34 L0 34 Z" fill="#334155"/>
+        <text x="14" y="22" font-size="13" font-weight="700" fill="#ffffff">VIEW: vw_student_transcript</text>
+        <text x="16" y="58" font-size="11.5" fill="#334155">• JOIN 4 ตาราง: enrollments + students</text>
+        <text x="24" y="76" font-size="11.5" fill="#334155">+ departments + courses</text>
+        <text x="16" y="98" font-size="11.5" fill="#334155">• แสดงรหัสนักศึกษา ชื่อ สาขา วิชา หน่วยกิต</text>
+        <text x="24" y="116" font-size="11.5" fill="#334155">ภาคเรียน คะแนน และเกรดพร้อมใช้งาน</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="nf-panel">
+    <div class="nf-card">
+      <h3>1NF (First Normal Form)</h3>
+      <p>ทุกคอลัมน์เก็บค่าเดี่ยว (Atomic Value) ไม่มีกลุ่มข้อมูลซ้ำในเซลล์เดียว เช่น แยกการลงทะเบียนแต่ละวิชาออกเป็นรายแถว และทุกตารางกำหนด Primary Key (SERIAL) ชัดเจน</p>
+    </div>
+    <div class="nf-card nf2">
+      <h3>2NF (Second Normal Form)</h3>
+      <p>อยู่ใน 1NF และไม่มี Partial Dependency โดยแตกความสัมพันธ์แบบ M:N ระหว่าง <b>students</b> กับ <b>courses</b> ออกเป็นตาราง <b>enrollments</b> ทำให้ <code>score</code> และ <code>grade</code> ขึ้นกับคู่ (student, course, semester) ทั้งชุด</p>
+    </div>
+    <div class="nf-card nf3">
+      <h3>3NF (Third Normal Form)</h3>
+      <p>อยู่ใน 2NF และไม่มี Transitive Dependency โดยแยกข้อมูลสาขาและคณะ (<code>dept_code</code>, <code>dept_name</code>, <code>faculty_name</code>) ออกจาก <b>students</b> และ <b>courses</b> มาไว้ที่ตาราง <b>departments</b> เหลือเพียง <code>dept_id</code> (FK)</p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="pill pk">PK</span> Primary Key</span>
+    <span><span class="pill fk">FK</span> Foreign Key</span>
+    <span><span class="pill uk">UK</span> Unique Key</span>
+    <span><span class="pill ix">IX</span> B-Tree Index</span>
+    <span><b>NN</b> = NOT NULL</span>
+    <span><b>CHK</b> = CHECK Constraint</span>
+    <span style="margin-left:auto; color:#64748b;">Generated for LAB 3 SQL Database — 6760506031 (Anan Madahae)</span>
+  </div>
+</div>
+</body>
+</html>

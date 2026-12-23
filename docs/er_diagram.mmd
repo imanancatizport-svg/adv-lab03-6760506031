@@ -1,0 +1,56 @@
+erDiagram
+    departments ||--o{ students : "has (ON DELETE RESTRICT)"
+    departments ||--o{ courses : "offers (ON DELETE RESTRICT)"
+    students ||--o{ enrollments : "registers (ON DELETE CASCADE)"
+    courses ||--o{ enrollments : "enrolled_in (ON DELETE RESTRICT)"
+    students ||--o{ study_logs : "generates (ON DELETE CASCADE)"
+
+    departments {
+        SERIAL dept_id PK
+        VARCHAR_10 dept_code UK "NOT NULL"
+        VARCHAR_120 dept_name "NOT NULL"
+        VARCHAR_120 faculty_name "NOT NULL"
+        TIMESTAMP created_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    students {
+        SERIAL student_id PK
+        VARCHAR_10 student_code UK "NOT NULL, CHECK 10 digits"
+        VARCHAR_120 full_name "NOT NULL"
+        VARCHAR_120 email UK "NOT NULL, CHECK email"
+        INT dept_id FK "NOT NULL"
+        NUMERIC_3_2 gpa "CHECK 0.00..4.00"
+        INT enroll_year "CHECK 2560..2580"
+        VARCHAR_20 status "CHECK ACTIVE/GRADUATED/..."
+        TIMESTAMP created_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    courses {
+        SERIAL course_id PK
+        VARCHAR_15 course_code UK "NOT NULL"
+        VARCHAR_150 course_name "NOT NULL"
+        INT credits "CHECK 1..6"
+        INT dept_id FK "NOT NULL"
+        INT max_seats "CHECK 1..200"
+        TIMESTAMP created_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    enrollments {
+        SERIAL enrollment_id PK
+        INT student_id FK "NOT NULL, UK(student,course,semester)"
+        INT course_id FK "NOT NULL, UK(student,course,semester)"
+        VARCHAR_10 semester "NOT NULL, CHECK [1-3]/25XX"
+        NUMERIC_5_2 score "CHECK 0..100"
+        VARCHAR_2 grade "CHECK A..F/W"
+        TIMESTAMP enrolled_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    study_logs {
+        SERIAL log_id PK
+        INT student_id FK "NOT NULL"
+        VARCHAR_30 ref_code "NOT NULL, INDEX idx_study_logs_ref_code"
+        VARCHAR_30 action_type "NOT NULL, CHECK enum"
+        VARCHAR_45 ip_address "NOT NULL"
+        TEXT detail_note "NOT NULL"
+        TIMESTAMP logged_at "DEFAULT CURRENT_TIMESTAMP"
+    }
